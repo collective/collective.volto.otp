@@ -3,6 +3,11 @@
     xmlns:plone="http://namespaces.plone.org/plone"
     >
 
+  <include
+      package="plone.rest"
+      file="meta.zcml"
+      />
+
   <include package=".validation" />
 
 </configure>
