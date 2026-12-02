@@ -57,6 +57,8 @@ setup(
         "z3c.jbot",
         "plone.api>=1.8.4",
         "plone.app.dexterity",
+        "plone.rest",
+        "plone.restapi",
         "pyotp",
     ],
     extras_require={

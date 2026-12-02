@@ -5,7 +5,11 @@ Changelog
 1.1.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Load ``plone.rest``'s ``meta.zcml`` before using the ``plone:service`` directive and
+  declare ``plone.rest`` and ``plone.restapi`` as dependencies. Without it, loading the
+  package failed with ``Unknown directive plone:service`` unless another package had
+  loaded ``plone.restapi`` first (e.g. in test layers, which disable autoinclude).
+  [arybakov05]
 
 
 1.1.0 (2026-11-14)
