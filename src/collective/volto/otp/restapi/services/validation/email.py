@@ -1,18 +1,17 @@
-# -*- coding: utf-8 -*-
-
-import logging
-import os
+from collective.volto.otp import _
+from collective.volto.otp.utils import generate_email_token
+from collective.volto.otp.utils import validate_email_token
 from email import policy
 from email.message import EmailMessage
 from email.utils import parseaddr
-
 from plone import api
 from plone.restapi.deserializer import json_body
 from plone.restapi.services import Service
 from zExceptions import BadRequest
 
-from collective.volto.otp import _
-from collective.volto.otp.utils import generate_email_token, validate_email_token
+import logging
+import os
+
 
 CTE = os.environ.get("MAIL_CONTENT_TRANSFER_ENCODING", None)
 
@@ -42,7 +41,8 @@ class ValidateEmailMessage(Service):
         msg = EmailMessage(policy=policy.SMTP)
 
         msg.set_content(
-            portal_transforms.convertTo("text/plain", content, mimetype="text/html")
+            portal_transforms
+            .convertTo("text/plain", content, mimetype="text/html")
             .getData()
             .strip(),
             cte=CTE,

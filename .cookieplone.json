@@ -1,0 +1,13 @@
+{
+    "title": "Collective Volto OTP",
+    "description": "OTP validator for emails",
+    "author": "RedTurtle",
+    "email": "info@redturtle.it",
+    "github_organization": "collective",
+    "plone_version": "6.2.4",
+    "python_package_name": "collective.volto.otp",
+    "feature_headless": "true",
+    "initialize_ci": "true",
+    "initialize_documentation": "true",
+    "__template__": "backend_addon"
+}
