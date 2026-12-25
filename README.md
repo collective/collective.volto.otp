@@ -155,7 +155,7 @@ If you are having issues, please let us know by opening an issue in the [issue t
 
 ## License
 
-The project is licensed under GPLv2.
+The project is licensed under [GPLv2](LICENSE.md).
 
 ## Credits and acknowledgements 🙏
 

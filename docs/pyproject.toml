@@ -10,7 +10,7 @@ keywords = [
 version="1.0.0"
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
-license = { file = "LICENSE" }
+license = { file = "LICENSE.md" }
 maintainers = [
     { name = "RedTurtle", email = "info@redturtle.it" },
 ]
