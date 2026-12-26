@@ -1,28 +1,21 @@
-# -*- coding: utf-8 -*-
+from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
 from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
-from plone.app.testing import (
-    PLONE_FIXTURE,
-    FunctionalTesting,
-    IntegrationTesting,
-    PloneSandboxLayer,
-    applyProfile,
-)
-from plone.testing import z2
+from plone.app.testing import applyProfile
+from plone.app.testing import FunctionalTesting
+from plone.app.testing import IntegrationTesting
+from plone.app.testing import PloneSandboxLayer
+from plone.testing.zope import WSGI_SERVER_FIXTURE
 
 import collective.volto.otp
 
 
-class CollectiveVoltoOtpLayer(PloneSandboxLayer):
-
-    defaultBases = (PLONE_FIXTURE,)
+class Layer(PloneSandboxLayer):
+    defaultBases = (PLONE_APP_CONTENTTYPES_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
         # Load any other ZCML that is required for your tests.
         # The z3c.autoinclude feature is disabled in the Plone fixture base
         # layer.
-        import plone.app.dexterity
-
-        self.loadZCML(package=plone.app.dexterity)
         import plone.restapi
 
         self.loadZCML(package=plone.restapi)
@@ -32,26 +25,25 @@ class CollectiveVoltoOtpLayer(PloneSandboxLayer):
         applyProfile(portal, "collective.volto.otp:default")
 
 
-COLLECTIVE_VOLTO_OTP_FIXTURE = CollectiveVoltoOtpLayer()
+FIXTURE = Layer()
 
-
-COLLECTIVE_VOLTO_OTP_INTEGRATION_TESTING = IntegrationTesting(
-    bases=(COLLECTIVE_VOLTO_OTP_FIXTURE,),
-    name="CollectiveVoltoOtpLayer:IntegrationTesting",
+INTEGRATION_TESTING = IntegrationTesting(
+    bases=(FIXTURE,),
+    name="Collective.Volto.OtpLayer:IntegrationTesting",
 )
 
 
-COLLECTIVE_VOLTO_OTP_FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(COLLECTIVE_VOLTO_OTP_FIXTURE,),
-    name="CollectiveVoltoOtpLayer:FunctionalTesting",
+FUNCTIONAL_TESTING = FunctionalTesting(
+    bases=(FIXTURE, WSGI_SERVER_FIXTURE),
+    name="Collective.Volto.OtpLayer:FunctionalTesting",
 )
 
 
-COLLECTIVE_VOLTO_OTP_ACCEPTANCE_TESTING = FunctionalTesting(
+ACCEPTANCE_TESTING = FunctionalTesting(
     bases=(
-        COLLECTIVE_VOLTO_OTP_FIXTURE,
+        FIXTURE,
         REMOTE_LIBRARY_BUNDLE_FIXTURE,
-        z2.ZSERVER_FIXTURE,
+        WSGI_SERVER_FIXTURE,
     ),
-    name="CollectiveVoltoOtpLayer:AcceptanceTesting",
+    name="Collective.Volto.OtpLayer:AcceptanceTesting",
 )

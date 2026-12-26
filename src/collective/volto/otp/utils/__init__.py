@@ -1,8 +1,9 @@
-import base64
-
-import pyotp
 from plone.keyring.interfaces import IKeyManager
 from zope.component import getUtility
+
+import base64
+import pyotp
+
 
 EMAIL_OTP_LIFETIME = 5 * 60
 
