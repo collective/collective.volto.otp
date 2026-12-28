@@ -62,9 +62,6 @@ Tracker = "https://github.com/collective/collective.volto.otp/issues"
 [project.entry-points."z3c.autoinclude.plugin"]
 target = "plone"
 
-[tool.uv]
-managed = true
-
 [tool.hatch.version]
 path = "src/collective/volto/otp/__init__.py"
 
