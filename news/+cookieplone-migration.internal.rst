@@ -1,0 +1,1 @@
+Migrate the package to the `cookieplone-templates` backend add-on scaffold (using Plone 6.2.4 as the default development version), switch the build from buildout to `uv` + `pyproject.toml`, and move the test suite to `pytest`. [wesleybl]

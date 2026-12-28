@@ -1,0 +1,32 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.volto.otp"
+    >
+
+  <genericsetup:registerProfile
+      name="default"
+      title="Collective Volto OTP: Install"
+      description="Package to configure a new Collective Volto OTP site"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/default"
+      />
+
+  <genericsetup:registerProfile
+      name="uninstall"
+      title="Collective Volto OTP: Uninstall"
+      description="Uninstall Collective Volto OTP setup."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/uninstall"
+      />
+
+  <!-- Hide Uninstall Profile-->
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.volto.otp"
+      />
+
+
+  <include package=".upgrades" />
+
+</configure>

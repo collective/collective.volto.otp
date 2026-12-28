@@ -1,10 +1,9 @@
-# -*- coding: utf-8 -*-
 from plone import api
 from Products.Five.browser import BrowserView
 
 
 class EmailConfirmView(BrowserView):
-    def __call__(self, token="alksdjfakls", *args, **kwargs):
+    def __call__(self, token="", *args, **kwargs):
         self.token = token
 
         return super().__call__(*args, **kwargs)
